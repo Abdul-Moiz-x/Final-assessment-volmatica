@@ -7,7 +7,7 @@ class JobService:
         self.jobs = jobs
 
     def add_job(self, job:Job)-> None|KeyError:
-        id = job.id
+        id = str(job.id)
 
         if id in self.jobs:
             raise KeyError
@@ -25,7 +25,9 @@ class JobService:
 
         else:
             raise KeyError("Job does not Exist")
-        
+    
+            
+
 
 def get_job_service():
     return JobService(jobs)

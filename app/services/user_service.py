@@ -7,7 +7,7 @@ class UserService:
         self.users = users
 
     def add_user(self, user:User)->None|KeyError:
-        id = user.id
+        id = str(user.id)
 
         if id in self.users:
             raise KeyError("ID already exists")

@@ -10,7 +10,7 @@ def get_all_jobs(job_service:JobService = Depends(get_job_service)):
     return all_jobs
 
 
-@router.get("job/{id}")
+@router.get("/jobs/{job_id}")
 def get_job(job_id,
             job_service:JobService = Depends(get_job_service)):
     
@@ -26,7 +26,7 @@ def get_job(job_id,
     
 
 
-@router.post("/job")
+@router.post("/jobs")
 def add_job(job:Job,
             job_service:JobService = Depends(get_job_service)):
     

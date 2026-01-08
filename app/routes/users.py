@@ -18,12 +18,12 @@ def add_user(user:User,
         raise HTTPException(500)
     
 
-@router.get("/user")
+@router.get("/users")
 def get_users(user_service:UserService = Depends(get_user_service)):
     all_users = user_service.get_users()
     return all_users
 
-@router.get("/user/{id}")
+@router.get("/users/{id}")
 def get_user(id:str,
              user_service:UserService = Depends(get_user_service)):
     
