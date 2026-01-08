@@ -23,6 +23,8 @@ def get_job(job_id,
     except Exception:
         raise HTTPException(500)
     
+    
+
 
 @router.post("/job")
 def add_job(job:Job,
@@ -33,4 +35,8 @@ def add_job(job:Job,
         return Response("Created",201)
     
     except KeyError as ke:
-        raise HTTPException(400, str(ke))
+        raise HTTPException(400,str(ke))
+    
+    
+    
+
